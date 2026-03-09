@@ -1,5 +1,6 @@
 import os
 from langchain_groq import ChatGroq
+from langchain_ollama import ChatOllama
 import dotenv
 
 def create_groq_llm(groq_key: str):
@@ -12,12 +13,20 @@ def create_groq_llm(groq_key: str):
 
     return llm
 
+def create_ollama_llm():
+    llm = ChatOllama(
+        model='qwen3:8b',
+        temperature=0,
+    )
+
+    return llm
 
 if __name__ == '__main__':
     dotenv.load_dotenv()
     groq_key = os.getenv('GROQ_API_KEY')
 
-    llm = create_groq_llm(groq_key)
+    #llm = create_groq_llm(groq_key)
+    llm = create_ollama_llm()
 
     messages = [
         (
