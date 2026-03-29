@@ -3,11 +3,14 @@ from langchain_groq import ChatGroq
 from langchain_ollama import ChatOllama
 import dotenv
 
+MODEL = 'openai/gpt-oss-120b'
+#MODEL = 'llama-3.1-8b-instant'
+
 def create_groq_llm(groq_key: str):
     llm = ChatGroq(
-        model='llama-3.1-8b-instant',
+        model=MODEL,
         temperature=0,
-        max_tokens=100,
+        max_tokens=16000,
         api_key=groq_key,
     )
 
@@ -16,7 +19,7 @@ def create_groq_llm(groq_key: str):
 def create_ollama_llm():
     llm = ChatOllama(
         model='qwen3:8b',
-        temperature=0,
+        temperature=0.2,
     )
 
     return llm
@@ -25,8 +28,8 @@ if __name__ == '__main__':
     dotenv.load_dotenv()
     groq_key = os.getenv('GROQ_API_KEY')
 
-    #llm = create_groq_llm(groq_key)
-    llm = create_ollama_llm()
+    llm = create_groq_llm(groq_key)
+    #llm = create_ollama_llm()
 
     messages = [
         (
